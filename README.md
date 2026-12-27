@@ -1,3 +1,5 @@
+<img src="./banner.svg" width="100%" alt="Fachrul Alam Sanuddin. Pengembang web dari Kendari, dengan gambar jembatan Teluk Kendari saat matahari terbenam">
+
 <picture>
 <source media="(max-width: 767px)" srcset="./gambar/kartu-hp.svg">
 <img src="./gambar/kartu.svg" width="100%" alt="Kartu profil bergaya terminal: potret Fachrul Alam Sanuddin dari karakter teks, tech stack, kontak, dan statistik GitHub">
@@ -5,7 +7,7 @@
 
 Saya Fachrul, mahasiswa Universitas Muhammadiyah Kendari dan asisten dosen di Sistem Teknologi Informasi. Saya membangun sistem yang dipakai orang di sekitar saya, dari petugas lapas sampai pencari kerja di kampus.
 
-**[Proyek](#user-content-proyek)** · **[Statistik](#user-content-statistik)** · **[Kuis jaringan](#user-content-kuis-jaringan)** · **[Terhubung](#user-content-terhubung)**
+**[Proyek](#user-content-proyek)** · **[Statistik](#user-content-statistik)** · **[Main XO](#user-content-main-xo)** · **[Terhubung](#user-content-terhubung)**
 
 ## Proyek
 
@@ -66,63 +68,15 @@ Kolam ikan yang memantau pH dan suhu air, dengan pakan dan air otomatis yang dik
 
 <sub>Data per 27 Desember 2026. Commit dihitung dari semua kontributor di repo publik.</sub>
 
-## Kuis jaringan
+## Main XO
 
-Saya asisten dosen Jaringan Komputer, jadi ada tiga soal buat kamu. Klik jawaban yang menurutmu benar.
+Lawan bot saya. Kamu X dan jalan duluan, klik kotak mana saja untuk mulai.
 
-**1. Berapa alamat yang bisa dipakai host di jaringan /26?**
-
-<details><summary>64</summary><br>
-
-Hampir. Jumlah alamatnya memang 64, tetapi alamat jaringan dan broadcast tidak bisa dipakai host.
-
-</details>
-<details><summary>62</summary><br>
-
-**Benar.** Sisa 6 bit untuk host, jadi 2⁶ − 2 = 62.
-
-</details>
-<details><summary>30</summary><br>
-
-Belum tepat. Itu jumlah host untuk /27.
-
-</details>
-
-**2. Perangkat apa yang meneruskan paket ke jaringan yang berbeda?**
-
-<details><summary>Hub</summary><br>
-
-Belum tepat. Hub hanya mengulang sinyal ke semua port.
-
-</details>
-<details><summary>Switch layer 2</summary><br>
-
-Belum tepat. Switch layer 2 meneruskan frame di dalam jaringan yang sama, berdasarkan alamat MAC.
-
-</details>
-<details><summary>Router</summary><br>
-
-**Benar.** Router membaca alamat IP tujuan lalu memilih jalur ke jaringan berikutnya.
-
-</details>
-
-**3. Port bawaan HTTPS nomor berapa?**
-
-<details><summary>443</summary><br>
-
-**Benar.** Port 80 dipakai HTTP tanpa enkripsi.
-
-</details>
-<details><summary>80</summary><br>
-
-Belum tepat. Itu port HTTP, tanpa enkripsi.
-
-</details>
-<details><summary>22</summary><br>
-
-Belum tepat. Itu port SSH.
-
-</details>
+<p align="center">
+<a href="./xo/x---o----.md"><img src="./gambar/xo/kosong.svg" width="96" alt="Taruh X di baris 1 kolom 1"></a><a href="./xo/-x--o----.md"><img src="./gambar/xo/kosong.svg" width="96" alt="Taruh X di baris 1 kolom 2"></a><a href="./xo/--x-o----.md"><img src="./gambar/xo/kosong.svg" width="96" alt="Taruh X di baris 1 kolom 3"></a><br>
+<a href="./xo/---xo----.md"><img src="./gambar/xo/kosong.svg" width="96" alt="Taruh X di baris 2 kolom 1"></a><a href="./xo/o---x----.md"><img src="./gambar/xo/kosong.svg" width="96" alt="Taruh X di baris 2 kolom 2"></a><a href="./xo/----ox---.md"><img src="./gambar/xo/kosong.svg" width="96" alt="Taruh X di baris 2 kolom 3"></a><br>
+<a href="./xo/----o-x--.md"><img src="./gambar/xo/kosong.svg" width="96" alt="Taruh X di baris 3 kolom 1"></a><a href="./xo/----o--x-.md"><img src="./gambar/xo/kosong.svg" width="96" alt="Taruh X di baris 3 kolom 2"></a><a href="./xo/----o---x.md"><img src="./gambar/xo/kosong.svg" width="96" alt="Taruh X di baris 3 kolom 3"></a>
+</p>
 
 ## Terhubung
 
