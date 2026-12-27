@@ -2,7 +2,7 @@
 
 Saya Fachrul, mahasiswa Universitas Muhammadiyah Kendari dan asisten dosen di Sistem Teknologi Informasi. Saya membangun sistem yang dipakai orang di sekitar saya, dari petugas lapas sampai pencari kerja di kampus.
 
-**[Proyek](#proyek)** · **[Statistik](#statistik)** · **[Kuis jaringan](#kuis-jaringan)** · **[Terhubung](#terhubung)**
+**[Proyek](#user-content-proyek)** · **[Statistik](#user-content-statistik)** · **[Kuis jaringan](#user-content-kuis-jaringan)** · **[Terhubung](#user-content-terhubung)**
 
 ## Proyek
 
