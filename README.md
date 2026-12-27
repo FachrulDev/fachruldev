@@ -1,4 +1,7 @@
-<img src="./banner.svg" width="100%" alt="Fachrul Alam Sanuddin. Pengembang web dari Kendari.">
+<picture>
+<source media="(max-width: 767px)" srcset="./gambar/kartu-hp.svg">
+<img src="./gambar/kartu.svg" width="100%" alt="Kartu profil bergaya terminal: potret Fachrul Alam Sanuddin dari karakter teks, tech stack, kontak, dan statistik GitHub">
+</picture>
 
 Saya Fachrul, mahasiswa Universitas Muhammadiyah Kendari dan asisten dosen di Sistem Teknologi Informasi. Saya membangun sistem yang dipakai orang di sekitar saya, dari petugas lapas sampai pencari kerja di kampus.
 
