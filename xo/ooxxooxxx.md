@@ -8,4 +8,4 @@ Bot-nya kecolongan. Coba menang lagi lewat jalur lain.
 <img src="../gambar/xo/x-menang.svg" width="96" alt="X di baris 3 kolom 1"><img src="../gambar/xo/x-menang.svg" width="96" alt="X di baris 3 kolom 2"><img src="../gambar/xo/x-menang.svg" width="96" alt="X di baris 3 kolom 3">
 </p>
 
-**[Main lagi](./---------.md)** · [Kembali ke profil](https://github.com/fachrul48)
+**[Main lagi](./---------.md)** · [Kembali ke profil](https://github.com/FachrulDev)

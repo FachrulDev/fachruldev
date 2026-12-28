@@ -11,9 +11,9 @@ Saya Fachrul, mahasiswa Universitas Muhammadiyah Kendari dan asisten dosen di Si
 
 ## Main game
 
-<a href="https://fachrul48.github.io/fachrul48/main/"><img src="./gambar/game.gif" width="100%" alt="Main Kurir Teluk Kendari: mobil kurir melompati bug di jembatan sambil mengumpulkan tech stack"></a>
+<a href="https://fachruldev.github.io/FachrulDev/main/"><img src="./gambar/game.gif" width="100%" alt="Main Kurir Teluk Kendari: mobil kurir melompati bug di jembatan sambil mengumpulkan tech stack"></a>
 
-**[Kurir Teluk Kendari](https://fachrul48.github.io/fachrul48/main/)**: lompati bug dan celah jembatan, kumpulkan 14 tech stack saya. Spasi di laptop, sentuh layar di HP.
+**[Kurir Teluk Kendari](https://fachruldev.github.io/FachrulDev/main/)**: lompati bug dan celah jembatan, kumpulkan 14 tech stack saya. Spasi di laptop, sentuh layar di HP.
 
 ### XO lawan bot
 
@@ -32,8 +32,8 @@ Klik gambar untuk membuka proyeknya.
 <p>
 <a href="https://lapas-simpan-pas.web.app/"><img src="./gambar/simpan-pas.png" width="49%" alt="Buka SIMPAN PAS, pelacakan titipan barang untuk keluarga warga binaan"></a>
 <a href="https://github.com/akunrekantim-prog/PORTAL-CDC-UMK-KENDARI"><img src="./gambar/portal-cdc-um-kendari.png" width="49%" alt="Buka Portal CDC Universitas Muhammadiyah Kendari"></a>
-<a href="https://github.com/fachrul48/Desa-Digital"><img src="./gambar/desa-digital.png" width="49%" alt="Buka Desa Digital Linonggasai"></a>
-<a href="https://github.com/fachrul48/FALCON-STUDIO"><img src="./gambar/falcon-studio.png" width="49%" alt="Buka Falcon Studio"></a>
+<a href="https://github.com/FachrulDev/Desa-Digital"><img src="./gambar/desa-digital.png" width="49%" alt="Buka Desa Digital Linonggasai"></a>
+<a href="https://github.com/FachrulDev/FALCON-STUDIO"><img src="./gambar/falcon-studio.png" width="49%" alt="Buka Falcon Studio"></a>
 </p>
 
 <details>
@@ -62,7 +62,7 @@ Lowongan kerja, magang, konseling karier, dan tracer study alumni. Saya mengoord
 
 Profil desa sekaligus etalase hasil tani dan UMKM, dengan pemesanan lewat WhatsApp.
 
-`Next.js` `TypeScript` `Tailwind CSS` `Supabase` · [Lihat kodenya](https://github.com/fachrul48/Desa-Digital)
+`Next.js` `TypeScript` `Tailwind CSS` `Supabase` · [Lihat kodenya](https://github.com/FachrulDev/Desa-Digital)
 
 </details>
 

@@ -8,4 +8,4 @@ Kamu X, bot O. Klik kotak kosong untuk menaruh X.
 <a href="./o-x-oxx-o.md"><img src="../gambar/xo/kosong.svg" width="96" alt="Taruh X di baris 3 kolom 1"></a><a href="./o-x-ox-xo.md"><img src="../gambar/xo/kosong.svg" width="96" alt="Taruh X di baris 3 kolom 2"></a><img src="../gambar/xo/o.svg" width="96" alt="O di baris 3 kolom 3">
 </p>
 
-[Ulang dari awal](./---------.md) · [Kembali ke profil](https://github.com/fachrul48)
+[Ulang dari awal](./---------.md) · [Kembali ke profil](https://github.com/FachrulDev)
