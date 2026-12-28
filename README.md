@@ -7,7 +7,23 @@
 
 Saya Fachrul, mahasiswa Universitas Muhammadiyah Kendari dan asisten dosen di Sistem Teknologi Informasi. Saya membangun sistem yang dipakai orang di sekitar saya, dari petugas lapas sampai pencari kerja di kampus.
 
-**[Proyek](#user-content-proyek)** · **[Statistik](#user-content-statistik)** · **[Main XO](#user-content-main-xo)** · **[Terhubung](#user-content-terhubung)**
+**[Main game](#user-content-main-game)** · **[Proyek](#user-content-proyek)** · **[Statistik](#user-content-statistik)** · **[Terhubung](#user-content-terhubung)**
+
+## Main game
+
+<a href="https://fachrul48.github.io/fachrul48/main/"><img src="./gambar/game.gif" width="100%" alt="Main Kurir Teluk Kendari: mobil kurir melompati bug di jembatan sambil mengumpulkan tech stack"></a>
+
+**[Kurir Teluk Kendari](https://fachrul48.github.io/fachrul48/main/)**: lompati bug dan celah jembatan, kumpulkan 14 tech stack saya. Spasi di laptop, sentuh layar di HP.
+
+### XO lawan bot
+
+Kamu X dan jalan duluan. Klik kotak mana saja untuk mulai.
+
+<p align="center">
+<a href="./xo/x---o----.md"><img src="./gambar/xo/kosong.svg" width="96" alt="Taruh X di baris 1 kolom 1"></a><a href="./xo/-x--o----.md"><img src="./gambar/xo/kosong.svg" width="96" alt="Taruh X di baris 1 kolom 2"></a><a href="./xo/--x-o----.md"><img src="./gambar/xo/kosong.svg" width="96" alt="Taruh X di baris 1 kolom 3"></a><br>
+<a href="./xo/---xo----.md"><img src="./gambar/xo/kosong.svg" width="96" alt="Taruh X di baris 2 kolom 1"></a><a href="./xo/o---x----.md"><img src="./gambar/xo/kosong.svg" width="96" alt="Taruh X di baris 2 kolom 2"></a><a href="./xo/----ox---.md"><img src="./gambar/xo/kosong.svg" width="96" alt="Taruh X di baris 2 kolom 3"></a><br>
+<a href="./xo/----o-x--.md"><img src="./gambar/xo/kosong.svg" width="96" alt="Taruh X di baris 3 kolom 1"></a><a href="./xo/----o--x-.md"><img src="./gambar/xo/kosong.svg" width="96" alt="Taruh X di baris 3 kolom 2"></a><a href="./xo/----o---x.md"><img src="./gambar/xo/kosong.svg" width="96" alt="Taruh X di baris 3 kolom 3"></a>
+</p>
 
 ## Proyek
 
@@ -67,16 +83,6 @@ Kolam ikan yang memantau pH dan suhu air, dengan pakan dan air otomatis yang dik
 <img src="./gambar/repo.svg" width="100%" alt="Jumlah commit per repo dan bahasa pemrograman yang dipakai">
 
 <sub>Data per 27 Desember 2026. Commit dihitung dari semua kontributor di repo publik.</sub>
-
-## Main XO
-
-Lawan bot saya. Kamu X dan jalan duluan, klik kotak mana saja untuk mulai.
-
-<p align="center">
-<a href="./xo/x---o----.md"><img src="./gambar/xo/kosong.svg" width="96" alt="Taruh X di baris 1 kolom 1"></a><a href="./xo/-x--o----.md"><img src="./gambar/xo/kosong.svg" width="96" alt="Taruh X di baris 1 kolom 2"></a><a href="./xo/--x-o----.md"><img src="./gambar/xo/kosong.svg" width="96" alt="Taruh X di baris 1 kolom 3"></a><br>
-<a href="./xo/---xo----.md"><img src="./gambar/xo/kosong.svg" width="96" alt="Taruh X di baris 2 kolom 1"></a><a href="./xo/o---x----.md"><img src="./gambar/xo/kosong.svg" width="96" alt="Taruh X di baris 2 kolom 2"></a><a href="./xo/----ox---.md"><img src="./gambar/xo/kosong.svg" width="96" alt="Taruh X di baris 2 kolom 3"></a><br>
-<a href="./xo/----o-x--.md"><img src="./gambar/xo/kosong.svg" width="96" alt="Taruh X di baris 3 kolom 1"></a><a href="./xo/----o--x-.md"><img src="./gambar/xo/kosong.svg" width="96" alt="Taruh X di baris 3 kolom 2"></a><a href="./xo/----o---x.md"><img src="./gambar/xo/kosong.svg" width="96" alt="Taruh X di baris 3 kolom 3"></a>
-</p>
 
 ## Terhubung
 
