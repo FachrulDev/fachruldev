@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Kurir Teluk Kendari</title>
+<meta name="description" content="Game lompat di Jembatan Teluk Kendari, dari profil GitHub Fachrul Alam Sanuddin.">
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#08338F;color:#fff;font-family:Montserrat,system-ui,-apple-system,"Segoe UI",sans-serif;overflow:hidden}
+canvas{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
+#hud{position:fixed;inset:0 0 auto;display:flex;justify-content:space-between;gap:16px;padding:max(14px,env(safe-area-inset-top)) max(18px,env(safe-area-inset-right)) 0 max(18px,env(safe-area-inset-left));pointer-events:none;font-variant-numeric:tabular-nums}
+#skor{font-size:clamp(28px,6vw,44px);font-weight:800;line-height:1}
+#rekor{font-size:15px;color:#DCE7FF;margin-top:4px}
+#stack{text-align:right;font-size:16px;color:#FFCF2E;font-weight:700;max-width:56vw;line-height:1.4}
+#panel{position:fixed;inset:0;display:grid;place-items:start center;padding:clamp(76px,17vh,150px) 20px 20px;pointer-events:none;text-align:center}
+#panel[hidden]{display:none}
+#kotak{background:#0A1F52;border-radius:16px;padding:22px 26px;max-width:440px;pointer-events:auto}
+h1{font-size:clamp(26px,6vw,36px);line-height:1.1;margin:0 0 8px;font-weight:800;text-wrap:balance}
+p{margin:0 0 16px;font-size:16px;line-height:1.45;color:#DCE7FF}
+button{font:inherit;font-weight:800;font-size:18px;min-height:48px;padding:0 26px;border:0;border-radius:10px;background:#FFCF2E;color:#0A1F52;cursor:pointer}
+button:hover{background:#FFDC62}
+button:focus-visible,a:focus-visible{outline:3px solid #fff;outline-offset:3px}
+a{color:#FFCF2E;display:inline-block;margin-top:14px;font-size:15px}
+</style>
+</head>
+<body>
+<canvas id="c" aria-label="Arena permainan: mobil kurir melintasi jembatan"></canvas>
+<div id="hud"><div><div id="skor">0</div><div id="rekor"></div></div><div id="stack"></div></div>
+<div id="panel"><div id="kotak">
+<h1 id="judul">Kurir Teluk Kendari</h1>
+<p id="pesan">Antar tech stack Fachrul ke seberang. Lompati bug dan celah jembatan, ambil semua chip kuning. Tekan spasi atau sentuh layar untuk melompat, tekan lagi di udara untuk lompat ganda.</p>
+<button id="main">Mulai</button><br><a href="https://github.com/fachrul48">Profil GitHub Fachrul</a>
+</div></div>
+<script>
+(() => {
+const $ = i => document.getElementById(i), cv = $('c'), g = cv.getContext('2d');
+const H = 460, JALAN = 330, TECH = ['TypeScript','JavaScript','Python','Rust','Go','React','Next.js','Tailwind','Express','Prisma','Supabase','Firebase','Docker','ESP32'];
+const tenang = matchMedia('(prefers-reduced-motion:reduce)').matches;
+let W = 900, S = 1, rekor = 0, st = 'awal', t = 0, waktuMati = 0;
+let m, rint, lub, chip, part, jarak, laju, berikut, dapat, bonus, urut, skor;
+try { rekor = +localStorage.getItem('kurir-rekor') || 0 } catch {}
+function ukur() {
+  const d = Math.min(devicePixelRatio || 1, 2), w = innerWidth, h = innerHeight;
+  cv.width = w*d; cv.height = h*d; W = Math.min(1100, Math.max(380, H*w/h)); S = Math.min(cv.width/W, cv.height/H);
+  W = cv.width/S;
+}
+addEventListener('resize', ukur); ukur();
+const kasar = () => { $('rekor').textContent = rekor ? 'Rekor ' + rekor : ''; $('skor').textContent = skor; $('stack').textContent = dapat.length ? dapat.length + '/' + TECH.length + (dapat.length === TECH.length ? ' lengkap' : '  ' + dapat[dapat.length-1]) : '' };
+function atur() {
+  m = {x: Math.min(150, W*.2), y: JALAN, v: 0, lompat: 0, putar: 0, darat: true}; rint = []; lub = []; chip = []; part = [];
+  jarak = 0; laju = 300; berikut = 620; dapat = []; bonus = 0; skor = 0; urut = [...TECH].sort(() => Math.random()-.5); kasar();
+}
+function mulai() { atur(); st = 'main'; $('panel').hidden = true; document.activeElement?.blur() }
+function selesai(alasan) {
+  st = 'mati'; waktuMati = performance.now(); const baru = skor > rekor;
+  if (baru) { rekor = skor; try { localStorage.setItem('kurir-rekor', rekor) } catch {} }
+  for (let i = 0; i < 16; i++) part.push({x: m.x+25, y: m.y-18, vx: (Math.random()-.5)*420, vy: -Math.random()*380, u: 1});
+  kasar(); $('judul').textContent = baru ? 'Rekor baru: ' + skor : 'Skor ' + skor;
+  $('pesan').textContent = alasan + ' Kamu mengantar ' + dapat.length + ' dari ' + TECH.length + ' tech stack.' + (dapat.length === TECH.length ? ' Semua sampai!' : ''); $('main').textContent = 'Main lagi';
+  setTimeout(() => { if (st === 'mati') { $('panel').hidden = false } }, tenang ? 0 : 550);
+}
+function lompat() {
+  if (st === 'main') { if (m.lompat < 2) { m.v = m.lompat ? -640 : -770; m.lompat++; m.darat = false } }
+  else if (st === 'awal' || performance.now()-waktuMati > 700) mulai();
+}
+addEventListener('keydown', e => { if (['Space','ArrowUp','KeyW','Enter'].includes(e.code)) { if (e.target.closest?.('a') && e.code === 'Enter') return; if (e.repeat) return e.preventDefault(); e.preventDefault(); lompat() } });
+cv.addEventListener('pointerdown', e => { e.preventDefault(); lompat() }); $('main').onclick = e => { e.stopPropagation(); mulai() };
+const acak = (a, b) => a+Math.random()*(b-a);
+function tambah() {
+  const x = W+60, r = Math.random(), jauh = jarak > 2500;
+  if (r < .3) { const l = Math.min(laju*.34, acak(80, 120)); lub.push({x, l}); taruh(x+l/2, JALAN-128) }
+  else if (r < .75 || !jauh) { const n = jauh && Math.random() < .4 ? 2 : 1; for (let i = 0; i < n; i++) rint.push({x: x+i*42, w: 36, h: 30, j: 'bug'}); if (Math.random() < .6) taruh(x+n*20, JALAN-128); else taruh(x+laju*.55, JALAN-34) }
+  else { rint.push({x, w: 40, h: 74, j: 'error'}); taruh(x+20, JALAN-165) }
+  berikut = Math.max(laju*1.05, 330)+acak(0, laju*.7);
+}
+function taruh(x, y) { if (urut.length) chip.push({x, y, n: urut[0]}), urut.push(urut.shift()); }
+function langkah(d) {
+  t += d;
+  for (const p of part) { p.x += p.vx*d; p.y += p.vy*d; p.vy += 1100*d; p.u -= d*1.5 } part = part.filter(p => p.u > 0);
+  if (st !== 'main') return;
+  laju = Math.min(660, 300+jarak*.014); const dx = laju*d; jarak += dx; skor = Math.floor(jarak/12)+(dapat.length+bonus)*50; berikut -= dx; if (berikut < 0) tambah();
+  for (const a of [rint, lub, chip]) for (const o of a) o.x -= dx;
+  rint = rint.filter(o => o.x > -80); lub = lub.filter(o => o.x+o.l > -80); chip = chip.filter(o => o.x > -90 && !o.k);
+  const tengah = m.x+26, diatas = lub.find(o => tengah > o.x+6 && tengah < o.x+o.l-6);
+  m.v += 2300*d; m.y += m.v*d;
+  if (!diatas && m.y >= JALAN && m.y < JALAN+22 && m.v >= 0) { m.y = JALAN; m.v = 0; m.lompat = 0; m.darat = true } else if (m.y > JALAN+2) { m.darat = false; m.lompat = 2 } else if (diatas) m.darat = false;
+  m.putar += ((m.darat ? 0 : Math.max(-.22, Math.min(.35, m.v/2200)))-m.putar)*Math.min(1, d*14);
+  if (m.y > H+30) return selesai('Mobilnya tercebur ke teluk.');
+  for (const o of rint) if (m.x+46 > o.x+5 && m.x+6 < o.x+o.w-5 && m.y > JALAN-o.h+7 && m.y-30 < JALAN) return selesai(o.j === 'bug' ? 'Kena bug di tengah jembatan.' : 'Menabrak tumpukan error.');
+  for (const o of chip) if (Math.abs(o.x-m.x-26) < 48 && Math.abs(o.y-m.y+18) < 34) { o.k = 1; if (!dapat.includes(o.n)) { dapat.push(o.n); urut = urut.filter(n => n !== o.n); if (!urut.length) urut = [...TECH].sort(() => Math.random()-.5) } else if (dapat.length === TECH.length) bonus++; for (let i = 0; i < 8; i++) part.push({x: o.x, y: o.y, vx: (Math.random()-.5)*300, vy: -Math.random()*260, u: .7}) }
+  $('skor').textContent = skor; if (chip.some(o => o.k)) kasar();
+}
+const kotak = (x, y, w, h, r, f) => { g.fillStyle = f; g.beginPath(); g.roundRect(x, y, w, h, r); g.fill() };
+const garis = (p, w, s) => { g.strokeStyle = s; g.lineWidth = w; g.lineCap = 'round'; g.beginPath(); for (const [a,b,c,e] of p) { g.moveTo(a,b); g.lineTo(c,e) } g.stroke() };
+function gambar() {
+  const VH = cv.height/S, atas = (VH-H)*.62; g.setTransform(S, 0, 0, S, 0, 0);
+  g.fillStyle = '#0B45C4'; g.fillRect(0, 0, W, VH); g.translate(0, atas);
+  const laut = JALAN+34; g.fillStyle = '#FFCF2E'; g.beginPath(); g.arc(W*.62, laut, 92, 0, 7); g.fill();
+  g.fillStyle = '#0A3BAA'; g.beginPath(); const gx = -(jarak*.08)%520; for (let i = -1; i < W/520+2; i++) { const x = gx+i*520; g.moveTo(x, laut+2); g.lineTo(x, laut-24); g.quadraticCurveTo(x+130, laut-92, x+270, laut-40); g.quadraticCurveTo(x+390, laut-82, x+521, laut-24); g.lineTo(x+521, laut+2) } g.fill();
+  g.fillStyle = '#08338F'; g.fillRect(-1, laut-1, W+2, VH);
+  const ob = []; for (let i = 0; i < 16; i++) { const x = ((i*173-jarak*.3)%(W+160)+W+160)%(W+160)-80, y = laut+22+(i*37)%88; ob.push([x, y, x+30+(i*13)%40, y]) } garis(ob, 4, '#3F74E8');
+  garis([[W*.62-52, laut+14, W*.62+52, laut+14], [W*.62-32, laut+30, W*.62+32, laut+30], [W*.62-14, laut+46, W*.62+14, laut+46]], 4, '#FFCF2E');
+  const PJ = 760, px = -(jarak*.55)%PJ; for (let i = -1; i < W/PJ+2; i++) { const x = px+i*PJ+300, k = []; for (let j = 1; j < 9; j++) for (const s of [-1, 1]) k.push([x, 92+(8-j)*17, x+s*j*36, JALAN]); garis(k, 2, 'rgba(255,255,255,.55)'); garis([[x, 78, x, laut+34]], 11, '#fff') }
+  const ruas = []; let a = -40; for (const o of [...lub].sort((p, q) => p.x-q.x)) { ruas.push([a, o.x]); a = o.x+o.l } ruas.push([a, W+60]);
+  for (const [p, q] of ruas) if (q > p) { kotak(p, JALAN, q-p, 14, 3, '#fff'); g.fillStyle = '#C5D6FF'; g.fillRect(p+3, JALAN+14, q-p-6, 5) }
+  const tg = []; const tx = -(jarak%190); for (let x = tx; x < W+60; x += 190) if (!lub.some(o => x > o.x-14 && x < o.x+o.l+14)) tg.push([x, JALAN+22, x, laut+20]); garis(tg, 7, '#C5D6FF');
+  g.textAlign = 'center'; g.textBaseline = 'middle'; g.font = '800 15px Montserrat,system-ui,sans-serif';
+  for (const o of chip) { const y = o.y+(tenang ? 0 : Math.sin(t*4+o.x*.01)*4), w = g.measureText(o.n).width+22; kotak(o.x-w/2, y-15, w, 30, 15, '#FFCF2E'); g.fillStyle = '#0A1F52'; g.fillText(o.n, o.x, y+1) }
+  for (const o of rint) if (o.j === 'bug') bug(o); else { kotak(o.x, JALAN-74, 40, 74, 7, '#E5484D'); g.fillStyle = '#fff'; g.font = '800 30px Montserrat,system-ui,sans-serif'; g.fillText('!', o.x+20, JALAN-46); garis([[o.x+9, JALAN-20, o.x+31, JALAN-20], [o.x+9, JALAN-11, o.x+23, JALAN-11]], 4, '#FFC9CB'); g.font = '800 15px Montserrat,system-ui,sans-serif' }
+  if (!(st === 'mati' && m.y > H)) mobil();
+  for (const p of part) { g.globalAlpha = Math.max(0, p.u); kotak(p.x, p.y, 8, 8, 2, '#FFCF2E') } g.globalAlpha = 1;
+}
+function bug(o) { const x = o.x+18, y = JALAN-14, k = tenang ? 0 : Math.sin(t*16+o.x)*2, s = []; for (const i of [-9, 0, 9]) s.push([x+i, y+4, x+i+k, JALAN]); s.push([x-8, y-10, x-14, y-19+k], [x-3, y-12, x-4, y-21-k]); garis(s, 3, '#0A1F52'); g.fillStyle = '#E5484D'; g.beginPath(); g.ellipse(x, y-2, 17, 12, 0, 0, 7); g.fill(); garis([[x+2, y-13, x+2, y+9]], 2.5, '#0A1F52'); g.fillStyle = '#fff'; g.beginPath(); g.arc(x-10, y-5, 3.6, 0, 7); g.fill() }
+function mobil() {
+  g.save(); g.translate(m.x+26, m.y-16); g.rotate(m.putar); kotak(-28, -14, 37, 22, 4, '#fff'); kotak(-29, -2, 58, 12, 5, '#FFCF2E'); g.fillStyle = '#FFCF2E'; g.beginPath(); g.moveTo(9, -1); g.lineTo(9, -14); g.lineTo(18, -14); g.lineTo(27, -1); g.fill(); g.fillStyle = '#0A1F52'; g.beginPath(); g.moveTo(12, -3); g.lineTo(12, -11); g.lineTo(17, -11); g.lineTo(22.5, -3); g.fill();
+  g.font = '800 11px ui-monospace,Consolas,monospace'; g.fillText('</>', -10, -7);
+  for (const x of [-16, 16]) { g.save(); g.translate(x, 10); g.rotate(jarak*.12); g.fillStyle = '#0A1F52'; g.beginPath(); g.arc(0, 0, 7.5, 0, 7); g.fill(); garis([[-3.5, 0, 3.5, 0]], 2.5, '#fff'); g.restore() } g.restore();
+}
+let lalu = performance.now(), sisa = 0;
+function putar(n) { sisa += Math.min(.1, (n-lalu)/1000); lalu = n; while (sisa > 1/120) { langkah(1/120); sisa -= 1/120 } gambar(); requestAnimationFrame(putar) }
+atur(); requestAnimationFrame(putar);
+addEventListener('blur', () => sisa = 0);
+window.kurir = { lompat, lihat: () => ({ st, m, rint, lub, laju, skor, dapat }) };
+})();
+</script>
+</body>
+</html>
